@@ -234,7 +234,7 @@ export function Cost({ lang: l, refDay, id, nats, nat: nat0, dest, methodHref, s
   const form = (
     <Row2>
       <SelectField id={`${id}-nat`} label={T(l, { en: 'Passport', fr: 'Passeport', de: 'Reisepass', nl: 'Paspoort' })} value={nat} onChange={setNat} options={nats} />
-      {dest === 'NZ' ? <Toggle id={`${id}-nz`} label={T(l, { en: 'Requested by', fr: 'Demande par', de: 'Antrag per', nl: 'Aanvraag via' })} value={nzApp} onChange={setNzApp} options={[{ value: 'app', label: 'App' }, { value: 'web', label: 'Web' }]} /> : <span aria-hidden="true" />}
+      {dest === 'NZ' ? <Toggle id={`${id}-nz`} label={T(l, { en: 'Requested by', fr: 'Demande par', de: 'Antrag per', nl: 'Aanvraag via' })} value={nzApp} onChange={setNzApp} options={[{ value: 'app', label: 'App' }, { value: 'web', label: 'Web' }]} /> : <span aria-hidden="true" className="row-span-3 max-sm:hidden" />}
       <NumberField id={`${id}-a`} label={T(l, { en: 'Adults', fr: 'Adultes', de: 'Erwachsene', nl: 'Volwassenen' })} value={adults} onChange={setAdults} max={20} />
       <NumberField id={`${id}-k`} label={T(l, { en: 'Children and babies', fr: 'Enfants et bébés', de: 'Kinder und Babys', nl: 'Kinderen en baby’s' })} value={kids} onChange={setKids} max={20} />
     </Row2>

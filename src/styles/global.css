@@ -86,25 +86,22 @@ header nav[aria-label] .burger span, header nav[aria-label] .burger::before, hea
 header nav img { background:#fff; border-radius:8px; padding:2px; }
 header nav :is(#mobile-menu, .nav-dropdown-panel, [class*="absolute"], [class~="bg-white"]:not(nav)) { background:#fff !important; }
 header nav :is(#mobile-menu, .nav-dropdown-panel, [class*="absolute"], [class~="bg-white"]:not(nav)) :is(a, button, span, svg, p, li, summary) { color:#0F172A !important; }
-/* bandeau héros pleine largeur dans la couleur forte */
-main > div:has(> header > h1) { padding-top:0 !important; }
-main > div:first-child:not(:has(> header > h1)):has(~ div > header > h1) { background:#012169 !important; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:0 !important; padding-top:10px !important; padding-bottom:2px !important; }
-main > div:first-child:not(:has(> header > h1)):has(~ div > header > h1) * { color:#fff !important; }
-main > div > header:has(> h1),
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *),
-main > div > :is([data-outil], astro-island:has(> .rechner)) { background:#012169 !important; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:-1px !important; border:0 !important; }
-main > div > header:has(> h1) { padding:18px 0 16px !important; }
-main > div > astro-island:has(> .rechner) > .rechner { box-shadow:0 0 0 100vmax #012169; clip-path:inset(-2px -100vmax -34px -100vmax); margin-bottom:34px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) { padding-bottom:14px !important; }
-main > div > header:has(> h1) *:not([class*="bg-"]):not(main > div > header [class*="bg-"] *), main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *):not(a), main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) :not(a, a *) { color:#fff !important; }
-main > div > header:has(> h1) h1 { color:#fff !important; letter-spacing:-0.02em; }
-main > div > header:has(> h1) a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:not(#_v3) { color:#fff !important; background:transparent !important; text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:has(> *):not(#_v3) { background:#fff !important; color:#0F172A !important; border:0 !important; border-left:5px solid #C8102E !important; border-radius:10px; text-decoration:none; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:has(> *):not(#_v3) * { color:#0F172A !important; }
-main > div > :is([data-outil], astro-island:has(> .rechner)) { padding:4px 0 34px !important; margin-bottom:26px !important; }
-main > div > :is([data-outil], astro-island:has(> .rechner)) > :is(p,span,small,a,h2,h3,label) { color:#fff !important; }
+/* Bandeau unique (2026-11-30) : [data-bandeau] porte fil d'Ariane, titre, chapeau et simulateur sur toutes les pages ;
+   ses blocs ne peignent plus rien (avant : couture entre blocs étirés, pages intérieures sur fond clair). */
+main [data-bandeau] { background:#012169; display:flow-root; }
+main [data-bandeau]:has([data-outil]) { padding-bottom:34px; }
+main [data-bandeau] nav[aria-label] :is(a,span,li) { color:#fff !important; }
+main [data-bandeau] nav[aria-label] a { text-decoration:underline; text-decoration-color:rgba(255,255,255,.6); text-underline-offset:3px; }
+main [data-bandeau] header { padding:18px 0 16px !important; margin:0 !important; border:0 !important; }
+main [data-bandeau] header *:not([class*="bg-"]):not(main [data-bandeau] header [class*="bg-"] *) { color:#fff !important; }
+main [data-bandeau] h1 { color:#fff !important; letter-spacing:-0.02em; }
+main [data-bandeau] header a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
+main [data-bandeau] [data-outil] { padding-top:4px !important; margin:0 !important; }
+main [data-bandeau] [data-outil] .rechner { margin-bottom:0; } /* sa marge de 3rem passait sous la carte, dans le bandeau */
+main [data-bandeau] [data-outil] > :is(p,span,small,a,h2,h3,label) { color:#fff !important; }
 main [data-outil] astro-island > div:first-child, main [data-outil] > div:not(astro-island):first-child, main astro-island > .rechner { border-top:6px solid #C8102E !important; border-radius:14px; background:#fff; color:#0F172A; }
+/* Indice des tableaux qui débordent sur mobile (attribut posé par le script de fin de BaseLayout) */
+[data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
 /* boutons pleins de la 2e couleur */
 nav[data-profils] p { color:#fff !important; }
 nav[data-profils] a, main a[class*="bg-accent-50"]:not([data-outil] *), main a[class*="border-accent"]:not(:has(> span.block, > h3, > p, > div, > span + span)) { background:#C8102E !important; color:#FFFFFF !important; border-color:#C8102E !important; border-radius:10px; font-weight:600; }

@@ -15,11 +15,12 @@ const description = T({
   nl: `Waar de tarieven op ${name} vandaan komen, wie ervoor instaat, hoe vaak ze gelezen worden, hoe schattingen worden aangeduid en wat er bij een fout gebeurt.`,
 });
 const mail = `mailto:${CONTACT_EMAIL}`;
+const titre = ({ en: 'Editorial and corrections policy', fr: 'Politique éditoriale et corrections', de: 'Redaktionelle Grundsätze und Korrekturen', nl: 'Redactiestatuut en correctiebeleid' } as Record<string, string>)[lang];
 ---
 <PageLayout title={`${crumb} – ${name}`} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: crumb }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">{titre}</h1></header>
   <div class="prose prose-slate max-w-none">
     {lang === 'en' && <>
-      <h1>Editorial and corrections policy</h1>
       <p>A wrong fee, and a traveller pays a copycat site or misses a flight. Here is where our figures come from, who answers for them and what we do when one is wrong.</p>
       <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, list and date shown. Report a gap with an official page to <a href={mail}>{CONTACT_EMAIL}</a>; we check it at the source.</p>
       <h2>Primary sources only</h2><p>Every fee comes from the government text that sets it: the Home Office fee table, the Canadian regulations, the Federal Register, the Australian and New Zealand official pages. Nothing is copied from an agency or another website. A figure we could not read ourselves is not published.</p>
@@ -29,7 +30,6 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <h2>Independence</h2><p>No business link with any government, agency or application service. We earn no commission on any application.</p>
     </>}
     {lang === 'fr' && <>
-      <h1>Politique éditoriale et corrections</h1>
       <p>Un prix faux, et un voyageur paie un site copie ou rate son vol. Voici d’où viennent nos chiffres, qui en répond et ce que nous faisons quand l’un d’eux est faux.</p>
       <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque prix, liste et date affichés. Signalez un écart avec une page officielle à <a href={mail}>{CONTACT_EMAIL}</a> ; nous le vérifions à la source.</p>
       <h2>Sources primaires uniquement</h2><p>Chaque prix vient du texte public qui le fixe : barème du Home Office, règlement canadien, Federal Register, pages officielles australiennes et néo-zélandaises. Rien n’est repris d’une agence ou d’un autre site. Un chiffre que nous n’avons pas pu lire nous-mêmes n’est pas publié.</p>
@@ -39,7 +39,6 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <h2>Indépendance</h2><p>Aucun lien commercial avec une administration, une agence ou un service de demande. Nous ne touchons aucune commission.</p>
     </>}
     {lang === 'de' && <>
-      <h1>Redaktionelle Grundsätze und Korrekturen</h1>
       <p>Eine falsche Gebühr, und jemand zahlt einer Nachbau-Seite oder verpasst den Flug. Hier steht, woher unsere Zahlen kommen, wer für sie einsteht und was wir tun, wenn eine nicht stimmt.</p>
       <h2>Verantwortung</h2><p>{AUTHOR_NAME} steht für jede angezeigte Gebühr, Liste und jedes Datum ein. Eine Abweichung von einer amtlichen Seite melden Sie an <a href={mail}>{CONTACT_EMAIL}</a>; wir prüfen sie an der Quelle.</p>
       <h2>Nur Primärquellen</h2><p>Jede Gebühr stammt aus dem amtlichen Text, der sie festlegt: Gebührentabelle des Home Office, kanadische Verordnung, Federal Register, amtliche Seiten Australiens und Neuseelands. Nichts wird von einer Agentur oder einer anderen Seite übernommen. Eine Zahl, die wir nicht selbst lesen konnten, erscheint nicht.</p>
@@ -49,7 +48,6 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <h2>Unabhängigkeit</h2><p>Keine geschäftliche Verbindung zu einer Behörde, Agentur oder einem Antragsdienst. Wir erhalten keine Provision.</p>
     </>}
     {lang === 'nl' && <>
-      <h1>Redactiestatuut en correctiebeleid</h1>
       <p>Een fout tarief, en een reiziger betaalt een nagemaakte site of mist zijn vlucht. Hier staat waar onze cijfers vandaan komen, wie ervoor instaat en wat we doen als er een niet klopt.</p>
       <h2>Verantwoordelijkheid</h2><p>{AUTHOR_NAME} staat in voor elk getoond tarief, elke lijst en elke datum. Meld een afwijking van een officiële pagina aan <a href={mail}>{CONTACT_EMAIL}</a>; we controleren het bij de bron.</p>
       <h2>Alleen primaire bronnen</h2><p>Elk tarief komt uit de officiële tekst die het vastlegt: tarieventabel van het Home Office, Canadese verordening, Federal Register, officiële pagina’s van Australië en Nieuw-Zeeland. Niets wordt overgenomen van een bureau of een andere site. Een cijfer dat we niet zelf konden lezen, wordt niet gepubliceerd.</p>

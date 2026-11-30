@@ -33,13 +33,15 @@ const related = page.related.filter(hasLang).map((id) => ({ href: route(id, lang
 const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: sourceUrl(k, lang) }));
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
-  <article>
+  <Fragment slot="bandeau">
     <header class="mb-4">
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
       <Independence lang={lang} pageId={page.id} />
     </header>
     <div data-outil class="mb-4"><ToolSlot spec={page.tool} lang={lang} id={`t-${page.id}`} /></div>
+  </Fragment>
+  <article>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />
     <p class="mb-8 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     <div class="prose prose-slate max-w-none"><Fragment set:html={bodyA} /></div>

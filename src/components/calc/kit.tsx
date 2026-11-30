@@ -27,7 +27,8 @@ export function Shell({ form, result, id, after, secondary = false, title }: { f
     <div className={`rechner not-prose rounded-xl border bg-white p-4 sm:p-6 ${secondary ? 'my-8 border-accent-200' : 'border-navy-200'}`} data-chrome data-calc={id}>
       {title && <p className="mb-4 text-lg font-semibold text-navy-900">{title}</p>}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5" {...(secondary ? { 'data-simulateur-secondaire': '' } : {})}>{form}</form>
+        {/* Formulaire collant lui aussi : quand il est plus court que le résultat, il suit la lecture au lieu de laisser un grand vide. */}
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20" {...(secondary ? { 'data-simulateur-secondaire': '' } : {})}>{form}</form>
         <div ref={card} aria-live="polite" data-resultat className="mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0"><KeyFigure.Provider value={setKey}>{result}</KeyFigure.Provider></div>
       </div>
       {after}
