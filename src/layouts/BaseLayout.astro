@@ -24,6 +24,7 @@ const otherLocales = LOCALES.filter((l) => l !== lang);
 // Astro.slots.has : on regarde ce qu'il rend, sinon une rangée vide de 13 px s'ajoute (/en/).
 const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('crumb-aside')).trim() : '';
 const bandeau = Astro.slots.has('bandeau') ? (await Astro.slots.render('bandeau')).trim() : '';
+import { AUTH } from '../lib/engine/params';
 ---
 <!doctype html>
 <html lang={LANG_TAGS[lang]}>
@@ -173,7 +174,7 @@ const bandeau = Astro.slots.has('bandeau') ? (await Astro.slots.render('bandeau'
           <div class="flex flex-col items-center gap-2 text-center text-sm text-navy-500">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
-            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
+            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={AUTH.generated}>{displayDate(AUTH.generated, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             <Licences lang={lang} />
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}

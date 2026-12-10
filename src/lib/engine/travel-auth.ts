@@ -22,7 +22,7 @@ export interface AuthData {
   ca: { fee: Money; visitorVisa: Money; validityYears: number; etaNationals: string[]; conditional: string[]; currentTo: string };
   us: { fee: Money; feeIfDenied: Money; feeSince: string; previousFee: Money; vwp: string[]; notice?: { title: string; date: string; url: string; number: string } };
   au: { eta: { fee: Money; nationals: string[] }; evisitor: { fee: Money; nationals: string[] } };
-  nz: { waiver: string[]; readOn: string; nzeta: { app: Money; web: Money }; ivl: Money; validityYears: number; stayMonths: number; ukStayMonths: number };
+  nz: { waiver: string[]; readOn: string; nzeta: { app: Money; web: Money; readOn: string }; ivl: Money; validityYears: number; stayMonths: number; ukStayMonths: number };
 }
 export interface FxData { base: 'EUR'; date: string; rates: Record<Exclude<Currency, 'EUR'>, number> }
 
