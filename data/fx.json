@@ -1,12 +1,12 @@
 {
   "base": "EUR",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "rates": {
-    "USD": 1.0678,
-    "GBP": 0.8367,
-    "AUD": 1.6437,
-    "CAD": 1.5356,
-    "NZD": 1.987
+    "USD": 1.0695,
+    "GBP": 0.83718,
+    "AUD": 1.6412,
+    "CAD": 1.5362,
+    "NZD": 1.9855
   },
   "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
 }
