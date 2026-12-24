@@ -36,7 +36,7 @@ export default definePage({
       const rows = A.uk.etaNationals.map((w) => [h.date(w.from), String(w.countries.length), w.countries.slice(0, 5).map((c) => h.land(c)).join(', ') + (w.countries.length > 5 ? ', …' : '')]);
       return `<h2>Your passport decides</h2>
 <p>The Home Office publishes two lists. Nationalities on the ETA list visit without a visa but need an ETA. Nationalities on the visa list need a visitor visa. Everything else follows from the passport you travel on, not from where you live or where your flight leaves. The ETA list grew in waves:</p>
-${h.table(['ETA required from', 'Nationalities', 'Examples'], rows, `Appendix ETA National List, read on ${f.dataDay}`, ['l', 'r', 'l'])}
+${h.table(['ETA required from', 'Nationalities', 'Examples'], rows, `Appendix ETA National List, read on ${f.ukDay}`, ['l', 'r', 'l'])}
 <h2>Who does not need an ETA</h2>
 <p>GOV.UK lists the exemptions: British and Irish citizens; anyone with a UK visa or with permission to live, work or study in the UK, including settled and pre-settled status and the right of abode; people with similar permission in Jersey, Guernsey or the Isle of Man; travellers with a British overseas territories citizen or British National (Overseas) passport; residents of Ireland arriving from the Common Travel Area; children on the France–UK school trip travel information form; and people waiting for a decision under the EU Settlement Scheme. If you fit one of these, do not pay for an ETA.</p>
 <h2>Transit: landside or airside</h2>

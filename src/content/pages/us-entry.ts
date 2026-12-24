@@ -44,7 +44,7 @@ export default definePage({
       const f = F(h);
       const rows = regionRows(h, { eu: 'European Union', europe: 'Rest of Europe', asia: 'Asia and Middle East', other: 'Oceania and Americas' });
       return `<h2>Visa Waiver Program member countries</h2>
-<p>The ${h.src('dhsVwp', 'DHS list')} counts ${f.vwpCount} countries. The checker uses that list, read on ${f.dataDay}.</p>
+<p>The ${h.src('dhsVwp', 'DHS list')} counts ${f.vwpCount} countries. The checker uses that list, read on ${f.usDay}.</p>
 ${h.table(['Region', 'Members', 'Countries'], rows, 'Visa Waiver Program countries by region', ['l', 'r', 'l'])}
 <h2>The e-passport rule</h2>
 <p>Since ${h.date(h.P.usVwpFacts.ePassportSince)}, the ${h.src('dhsVwpReq', 'DHS passport requirements')} demand an e-passport, with the chip symbol on the cover, from every Visa Waiver traveller. A temporary or emergency passport without a chip does not qualify, even from a member country.</p>
@@ -83,7 +83,7 @@ ${h.table(['Region', 'Members', 'Countries'], rows, 'Visa Waiver Program countri
       const f = F(h);
       const rows = regionRows(h, { eu: 'Europäische Union', europe: 'Übriges Europa', asia: 'Asien und Naher Osten', other: 'Ozeanien und Amerika' });
       return `<h2>Einreise in die USA: die Teilnehmerstaaten</h2>
-<p>Die ${h.src('dhsVwp', 'Liste des US-Heimatschutzministeriums')} umfasst ${f.vwpCount} Staaten. Der Check verwendet diese Liste, gelesen am ${f.dataDay}.</p>
+<p>Die ${h.src('dhsVwp', 'Liste des US-Heimatschutzministeriums')} umfasst ${f.vwpCount} Staaten. Der Check verwendet diese Liste, gelesen am ${f.usDay}.</p>
 ${h.table(['Region', 'Staaten', 'Länder'], rows, 'Staaten des Visa Waiver Program nach Region', ['l', 'r', 'l'])}
 <h2>Der elektronische Reisepass</h2>
 <p>Seit dem ${h.date(h.P.usVwpFacts.ePassportSince)} verlangen die ${h.src('dhsVwpReq', 'Passanforderungen des DHS')} von jedem Reisenden im Visa Waiver Program einen E-Pass mit dem Chip-Symbol auf dem Umschlag. Der vorläufige Reisepass ohne Chip genügt nicht, auch nicht aus einem Teilnehmerstaat. Für Kinder gilt dasselbe: jedes Kind braucht einen eigenen Reisepass mit Chip und eine eigene ESTA.</p>

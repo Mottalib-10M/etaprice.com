@@ -15,6 +15,8 @@
 //         même page officielle ; la source réellement lue est écrite dans le JSON.
 //   FX  : taux de référence quotidiens de la BCE (réutilisation libre avec mention de la source)
 //
+// Source muette (refus HTTP, délai dépassé) : le bloc du pays lu au dernier passage réussi est gardé tel quel, avec sa
+// date de lecture (readOn), et les autres pays sont écrits. Le site affiche cette date à côté du pays.
 // Règle : si une valeur attendue n'est pas retrouvée, le script S'ARRÊTE (code 1) sans écrire : on ne publie pas un
 // chiffre deviné. Les listes de pays sont converties en codes ISO 3166-1 alpha-2 par la table NOMS ci-dessous ; un nom
 // inconnu arrête aussi le script (à ajouter à la main après lecture).
@@ -227,11 +229,21 @@ async function fx() {
 }
 
 const LABELS = ['uk','ca','us','au','nz','fx'];
-const [UK, CA, US, AU, NZ, FX] = await Promise.all([uk(), ca(), us(), au(), nz(), fx()].map((p, i) => p.catch((e) => { problems.push(`${LABELS[i]} : ${e.message}`); return null; })));
-if (problems.length) { console.error('ARRÊT, rien n’est écrit :\n- ' + problems.join('\n- ')); process.exit(1); }
-
 const prevFile = path.join(ROOT, 'data/authorisations.json');
 const prev = fs.existsSync(prevFile) ? JSON.parse(fs.readFileSync(prevFile, 'utf8')) : null;
+const muettes = {}; // get() lève « <adresse> : <raison> » : la source n'a pas répondu, ce n'est pas une valeur manquante
+let [UK, CA, US, AU, NZ, FX] = await Promise.all([uk(), ca(), us(), au(), nz(), fx()].map((p, i) => p.catch((e) => { if (/^https?:\/\/\S+ : /.test(e.message)) muettes[LABELS[i]] = e.message; else problems.push(`${LABELS[i]} : ${e.message}`); return null; })));
+const garde = (k) => {
+  if (!(k in muettes)) return null;
+  if (!prev?.[k]) { problems.push(`${k} : source muette et aucune valeur antérieure (${muettes[k]})`); return null; }
+  const readOn = prev[k].readOn ?? prev.generated;
+  console.warn(`::warning::${k} : source muette (${muettes[k]}) : valeurs lues le ${readOn} conservées`);
+  return { ...prev[k], readOn };
+};
+UK ??= garde('uk'); CA ??= garde('ca'); US ??= garde('us'); AU ??= garde('au'); NZ ??= garde('nz');
+if ('fx' in muettes) { FX = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/fx.json'), 'utf8')); console.warn(`::warning::fx : source muette (${muettes.fx}) : taux du ${FX.date} conservés`); }
+if (problems.length) { console.error('ARRÊT, rien n’est écrit :\n- ' + problems.join('\n- ')); process.exit(1); }
+
 const out = { generated: today, uk: UK, ca: CA, us: US, au: AU, nz: { ...NZ, nzeta: { app: { amount: 17, currency: 'NZD' }, web: { amount: 23, currency: 'NZD' }, readOn: '2026-10-24', readHow: 'PDF officiel lu à la main le 2026-10-24 ; le script vérifie seulement qu’il est toujours publié', source: 'INZ 11277 10/24, Table of changes to fee and levy rates (from 1 October 2024)' }, ivl: { amount: 100, currency: 'NZD', since: '2024-10-01' }, validityYears: 2 } };
 const changed = prev && JSON.stringify({ ...prev, generated: 0 }) !== JSON.stringify({ ...out, generated: 0 });
 if (DRY) { console.log(JSON.stringify(out, null, 2)); console.log(JSON.stringify(FX)); process.exit(0); }

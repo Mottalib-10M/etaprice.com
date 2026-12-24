@@ -35,7 +35,7 @@ export default definePage({
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.au.eta.fee, n).m, f.times(A.au.eta.fee, n).e, h.money({ amount: 0, currency: 'AUD' })]);
       return `<h2>Australia ETA cost by group size</h2>
 <p>The ETA is charged per person in the app; the eVisitor costs nothing for anyone. This table converts the ETA total at the ECB reference rate of ${f.fxDate}.</p>
-${h.table(['Travellers', 'ETA in the app', 'In euros', 'eVisitor'], rows, `Home Affairs charges read on ${f.dataDay}`, ['l', 'r', 'r', 'r'])}
+${h.table(['Travellers', 'ETA in the app', 'In euros', 'eVisitor'], rows, `Home Affairs charges read on ${f.auDay}`, ['l', 'r', 'r', 'r'])}
 <h2>Who pays what</h2>
 <p>Travellers from the United States, Canada, Japan, Singapore, South Korea and the other non-European ETA countries pay ${f.au} each. Travellers with a European passport on the eVisitor list pay nothing if they choose the eVisitor; some Western European passports are also eligible for the paid ETA, which they may prefer for the app. The ${h.a('au', 'Australia ETA page')} lists which passports can use which.</p>
 <h2>When a price is higher</h2>

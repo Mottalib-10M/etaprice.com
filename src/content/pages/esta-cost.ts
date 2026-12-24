@@ -45,7 +45,7 @@ export default definePage({
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.us.fee, n).m, f.times(A.us.fee, n).e]);
       return `<h2>The ESTA fee by group size</h2>
 <p>Each traveller pays the same fee, from newborns to grandparents. This table multiplies ${f.us} and converts it at the ECB reference rate of ${f.fxDate}.</p>
-${h.table(['Travellers', 'Official fee', 'In euros'], rows, `ESTA fee from ${f.usSince}, read on ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Travellers', 'Official fee', 'In euros'], rows, `ESTA fee from ${f.usSince}, read on ${f.usDay}`, ['l', 'r', 'r'])}
 <h2>What the fee is made of</h2>
 <p>The ${h.src('frNotice', 'Federal Register notice')} explains the arithmetic: ${f.usPromo} under 8 U.S.C. 1187(h)(3)(B)(i)(I), which funds the promotion of travel to the United States; ${f.usDenied} under (i)(II), which recovers the cost of the system and is charged on every application, approved or not; and ${f.usHr1} under (i)(III), added by HR-1. Only the middle part follows inflation.</p>
 <h2>How the price has moved</h2>
@@ -86,7 +86,7 @@ ${h.table(['From', 'Fee per approved ESTA'], history(h), 'Sources: 8 CFR 217.5(h
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.us.fee, n).m, f.times(A.us.fee, n).e]);
       return `<h2>Die ESTA-Gebühr nach Gruppengröße</h2>
 <p>Jeder Reisende zahlt dieselbe Gebühr, vom Neugeborenen bis zu den Großeltern. Die Tabelle multipliziert ${f.us} und rechnet zum EZB-Referenzkurs vom ${f.fxDate} um.</p>
-${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows, `ESTA-Gebühr seit ${f.usSince}, gelesen am ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows, `ESTA-Gebühr seit ${f.usSince}, gelesen am ${f.usDay}`, ['l', 'r', 'r'])}
 <h2>Woraus die Gebühr besteht</h2>
 <p>Die ${h.src('frNotice', 'Bekanntmachung im Federal Register')} rechnet vor: ${f.usPromo} nach 8 U.S.C. 1187(h)(3)(B)(i)(I) für die Tourismuswerbung der USA; ${f.usDenied} nach (i)(II) für die Kosten des Systems, fällig bei jedem Antrag, ob genehmigt oder nicht; und ${f.usHr1} nach (i)(III), eingeführt durch HR-1. Nur der mittlere Teil folgt der Inflation.</p>
 <h2>Wie sich der Preis entwickelt hat</h2>
@@ -127,7 +127,7 @@ ${h.table(['Ab', 'Gebühr pro genehmigter ESTA'], history(h), 'Quellen: 8 CFR 21
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.us.fee, n).m, f.times(A.us.fee, n).e]);
       return `<h2>Het ESTA-tarief per grootte van het gezelschap</h2>
 <p>Elke reiziger betaalt hetzelfde, van pasgeborene tot grootouder. De tabel vermenigvuldigt ${f.us} en rekent om tegen de ECB-referentiekoers van ${f.fxDate}.</p>
-${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows, `ESTA-tarief sinds ${f.usSince}, gelezen op ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows, `ESTA-tarief sinds ${f.usSince}, gelezen op ${f.usDay}`, ['l', 'r', 'r'])}
 <h2>Waaruit het tarief bestaat</h2>
 <p>De ${h.src('frNotice', 'bekendmaking in het Federal Register')} rekent het voor: ${f.usPromo} volgens 8 U.S.C. 1187(h)(3)(B)(i)(I) voor de toerismepromotie van de Verenigde Staten; ${f.usDenied} volgens (i)(II) voor de kosten van het systeem, verschuldigd bij elke aanvraag, goedgekeurd of niet; en ${f.usHr1} volgens (i)(III), ingevoerd door HR-1. Alleen het middelste deel volgt de inflatie.</p>
 <h2>Hoe de prijs veranderde</h2>

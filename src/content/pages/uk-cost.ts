@@ -36,7 +36,7 @@ export default definePage({
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.uk.fee, n).m, f.times(A.uk.fee, n).e]);
       return `<h2>How much a UK ETA costs, by group size</h2>
 <p>The fee is per person and the same for every age. This table multiplies the official ${f.uk} and converts the total at the ECB reference rate of ${f.fxDate}; the amount your card is charged in euros depends on your bank’s own rate on the day.</p>
-${h.table(['Travellers', 'Official fee', 'In euros'], rows, `UK ETA fee from ${f.ukSince}, read on ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Travellers', 'Official fee', 'In euros'], rows, `UK ETA fee from ${f.ukSince}, read on ${f.ukDay}`, ['l', 'r', 'r'])}
 <h2>What the ${f.uk} includes</h2>
 <p>One application, one decision and, if it is granted, an ETA linked electronically to your passport. You do not print anything: the airline checks it when you board and the Border Force officer sees it on arrival. The ETA lets you visit as many times as you like for two years, each stay up to six months, for tourism, family visits, business meetings or short study. It also covers a transit in which you pass through UK border control. It does not cover work, and it does not guarantee entry: the officer still decides at the border.</p>
 <h2>What it does not cost</h2>
@@ -78,7 +78,7 @@ ${h.table(['Travellers', 'Official fee', 'In euros'], rows, `UK ETA fee from ${f
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.uk.fee, n).m, f.times(A.uk.fee, n).e]);
       return `<h2>Prix de l’ETA du Royaume-Uni selon la taille du groupe</h2>
 <p>Le prix est par personne et identique à tout âge. Ce tableau multiplie les ${f.uk} officielles et convertit le total au taux de référence BCE du ${f.fxDate} ; le montant débité en euros dépend du taux de votre banque le jour du paiement.</p>
-${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows, `Prix de l’ETA britannique depuis le ${f.ukSince}, lu le ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows, `Prix de l’ETA britannique depuis le ${f.ukSince}, lu le ${f.ukDay}`, ['l', 'r', 'r'])}
 <h2>Ce que comprennent les ${f.uk}</h2>
 <p>Une demande, une décision et, si elle est accordée, une ETA reliée électroniquement à votre passeport. Rien à imprimer : la compagnie aérienne la vérifie à l’embarquement et l’agent de la Border Force la voit à l’arrivée. L’ETA permet autant de séjours que vous voulez pendant deux ans, chacun de six mois au plus, pour du tourisme, une visite familiale, un rendez-vous d’affaires ou une courte formation. Elle couvre aussi un transit avec passage du contrôle frontalier britannique. Elle ne permet pas de travailler et ne garantit pas l’entrée : l’agent décide toujours à la frontière.</p>
 <h2>Ce qui ne coûte rien</h2>
@@ -120,7 +120,7 @@ ${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows, `Prix de l’ETA bri
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.uk.fee, n).m, f.times(A.uk.fee, n).e]);
       return `<h2>Was die ETA je nach Gruppengröße kostet</h2>
 <p>Die Gebühr gilt pro Person und ist für jedes Alter gleich. Die Tabelle multipliziert die amtlichen ${f.uk} und rechnet zum EZB-Referenzkurs vom ${f.fxDate} um; welcher Eurobetrag abgebucht wird, hängt vom Kurs Ihrer Bank am Zahltag ab.</p>
-${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows, `ETA-Gebühr seit ${f.ukSince}, gelesen am ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows, `ETA-Gebühr seit ${f.ukSince}, gelesen am ${f.ukDay}`, ['l', 'r', 'r'])}
 <h2>Was in den ${f.uk} enthalten ist</h2>
 <p>Ein Antrag, eine Entscheidung und, wenn sie positiv ist, eine ETA, die elektronisch mit Ihrem Pass verknüpft ist. Ausdrucken müssen Sie nichts: die Fluggesellschaft prüft sie beim Einsteigen, die Border Force sieht sie bei der Ankunft. Mit der ETA reisen Sie zwei Jahre lang so oft Sie wollen ein, jeweils bis zu sechs Monate, als Tourist, für Familienbesuche, Geschäftstermine oder einen kurzen Kurs. Sie gilt auch für einen Transit, bei dem Sie durch die britische Grenzkontrolle gehen. Arbeiten dürfen Sie damit nicht, und die Einreise ist nicht garantiert: der Grenzbeamte entscheidet.</p>
 <h2>Was nichts kostet</h2>
@@ -162,7 +162,7 @@ ${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows, `ETA-Gebühr seit $
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(A.uk.fee, n).m, f.times(A.uk.fee, n).e]);
       return `<h2>Wat de ETA kost per grootte van het gezelschap</h2>
 <p>Het tarief geldt per persoon en is voor elke leeftijd gelijk. De tabel vermenigvuldigt de officiële ${f.uk} en rekent om tegen de ECB-referentiekoers van ${f.fxDate}; welk eurobedrag wordt afgeschreven, hangt af van de koers van uw bank op de betaaldag.</p>
-${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows, `ETA-tarief sinds ${f.ukSince}, gelezen op ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows, `ETA-tarief sinds ${f.ukSince}, gelezen op ${f.ukDay}`, ['l', 'r', 'r'])}
 <h2>Wat de ${f.uk} omvat</h2>
 <p>Eén aanvraag, één beslissing en, als die positief is, een ETA die elektronisch aan uw paspoort gekoppeld is. Afdrukken hoeft niet: de luchtvaartmaatschappij controleert hem bij het instappen en de Border Force ziet hem bij aankomst. Met de ETA reist u twee jaar lang zo vaak u wilt in, telkens hoogstens zes maanden, als toerist, voor familiebezoek, een zakelijke afspraak of een korte cursus. Hij geldt ook voor een transit waarbij u door de Britse grenscontrole gaat. Werken mag er niet mee, en toegang is niet gegarandeerd: de grensambtenaar beslist.</p>
 <h2>Wat niets kost</h2>

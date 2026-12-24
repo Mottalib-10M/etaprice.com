@@ -36,7 +36,7 @@ export default definePage({
       const f = F(h);
       return `<h2>Canada eTA cost by group size</h2>
 <p>The fee is the same for every traveller. This table multiplies ${f.ca} and converts the total at the ECB reference rate of ${f.fxDate}.</p>
-${h.table(['Travellers', 'Official fee', 'In euros'], rows(h), `Fee under section 294.1 of the Canadian regulations, read on ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Travellers', 'Official fee', 'In euros'], rows(h), `Fee under section 294.1 of the Canadian regulations, read on ${f.caDay}`, ['l', 'r', 'r'])}
 <h2>What you pay for</h2>
 <p>One application per person and, if approved, an authorisation linked to the passport, valid for up to ${f.caYears} years or until the passport expires. It covers any number of flights to Canada and transits through Canadian airports. It does not cover work or study permits, which have their own fees, and it does not guarantee entry.</p>
 <h2>Over five years, the cheapest authorisation</h2>
@@ -72,7 +72,7 @@ ${h.table(['Travellers', 'Official fee', 'In euros'], rows(h), `Fee under sectio
       const f = F(h);
       return `<h2>Le prix de l’AVE selon la taille du groupe</h2>
 <p>Le prix est le même pour chaque voyageur. Ce tableau multiplie ${f.ca} et convertit le total au taux de référence BCE du ${f.fxDate}.</p>
-${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows(h), `Frais prévus à l’article 294.1 du règlement canadien, lus le ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows(h), `Frais prévus à l’article 294.1 du règlement canadien, lus le ${f.caDay}`, ['l', 'r', 'r'])}
 <h2>Ce que vous payez</h2>
 <p>Une demande par personne et, si elle est approuvée, une autorisation liée au passeport, valable jusqu’à ${f.caYears} ans ou jusqu’à l’expiration du passeport. Elle couvre autant de vols vers le Canada et de transits par un aéroport canadien que vous voulez. Elle ne remplace ni un permis de travail ni un permis d’études, qui ont leurs propres frais, et ne garantit pas l’entrée.</p>
 <h2>Sur cinq ans, l’autorisation la moins chère</h2>
@@ -108,7 +108,7 @@ ${h.table(['Voyageurs', 'Prix officiel', 'En euros'], rows(h), `Frais prévus à
       const f = F(h);
       return `<h2>eTA Kanada: Kosten nach Gruppengröße</h2>
 <p>Die Gebühr ist für jeden Reisenden gleich. Die Tabelle multipliziert ${f.ca} und rechnet zum EZB-Referenzkurs vom ${f.fxDate} um.</p>
-${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows(h), `Gebühr nach Artikel 294.1 der kanadischen Verordnung, gelesen am ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows(h), `Gebühr nach Artikel 294.1 der kanadischen Verordnung, gelesen am ${f.caDay}`, ['l', 'r', 'r'])}
 <h2>Wofür Sie zahlen</h2>
 <p>Ein Antrag pro Person und, wenn genehmigt, eine Genehmigung zum Pass, gültig bis zu ${f.caYears} Jahre oder bis zum Ablauf des Passes. Sie gilt für beliebig viele Flüge nach Kanada und Umstiege an kanadischen Flughäfen. Sie ersetzt keine Arbeits- oder Studienerlaubnis, die eigene Gebühren haben, und garantiert keine Einreise.</p>
 <h2>Über fünf Jahre die günstigste Genehmigung</h2>
@@ -144,7 +144,7 @@ ${h.table(['Reisende', 'Amtliche Gebühr', 'In Euro'], rows(h), `Gebühr nach Ar
       const f = F(h);
       return `<h2>eTA Canada: kosten per grootte van het gezelschap</h2>
 <p>Het tarief is voor elke reiziger gelijk. De tabel vermenigvuldigt ${f.ca} en rekent om tegen de ECB-referentiekoers van ${f.fxDate}.</p>
-${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows(h), `Tarief volgens artikel 294.1 van de Canadese verordening, gelezen op ${f.dataDay}`, ['l', 'r', 'r'])}
+${h.table(['Reizigers', 'Officieel tarief', 'In euro'], rows(h), `Tarief volgens artikel 294.1 van de Canadese verordening, gelezen op ${f.caDay}`, ['l', 'r', 'r'])}
 <h2>Waarvoor u betaalt</h2>
 <p>Eén aanvraag per persoon en, bij goedkeuring, een vergunning bij het paspoort, geldig tot ${f.caYears} jaar of tot het paspoort verloopt. Hij geldt voor zoveel vluchten naar Canada en overstappen op Canadese luchthavens als u wilt. Hij vervangt geen werk- of studievergunning, die hun eigen tarieven hebben, en garandeert geen toegang.</p>
 <h2>Over vijf jaar de goedkoopste vergunning</h2>

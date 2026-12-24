@@ -9,8 +9,14 @@ export function F(h: Helpers) {
   const ukWaveEU = A.uk.etaNationals.find((w) => w.countries.includes('DE'))!.from;
   const ukWaveUS = A.uk.etaNationals.find((w) => w.countries.includes('US'))!.from;
   const ukEtaCount = A.uk.etaNationals.reduce((s, w) => s + w.countries.length, 0);
+  // Un pays dont la source n'a pas répondu garde sa propre date de lecture (readOn, écrit par update-data.mjs) :
+  // elle remplace la date du jour sur ses pages et s'ajoute entre parenthèses à la date générale.
+  const PAYS = { uk: { en: 'United Kingdom', fr: 'Royaume-Uni', de: 'Vereinigtes Königreich', nl: 'Verenigd Koninkrijk' }, ca: { en: 'Canada', fr: 'Canada', de: 'Kanada', nl: 'Canada' }, us: { en: 'United States', fr: 'États-Unis', de: 'USA', nl: 'Verenigde Staten' }, au: { en: 'Australia', fr: 'Australie', de: 'Australien', nl: 'Australië' } } as const;
+  const jour = (k: keyof typeof PAYS) => h.date(A[k].readOn ?? A.generated);
+  const retard = (Object.keys(PAYS) as (keyof typeof PAYS)[]).filter((k) => A[k].readOn && A[k].readOn !== A.generated).map((k) => `${PAYS[k][h.lang]}${h.lang === 'fr' ? ' : ' : ': '}${jour(k)}`);
   return {
-    A, fxDate: h.date(FXd.date), dataDay: h.date(A.generated),
+    A, fxDate: h.date(FXd.date), dataDay: h.date(A.generated) + (retard.length ? ` (${retard.join(', ')})` : ''),
+    ukDay: jour('uk'), caDay: jour('ca'), usDay: jour('us'), auDay: jour('au'), nzFeeDay: h.date(A.nz.nzeta.readOn),
     uk: m(A.uk.fee), ukEur: e(A.uk.fee), ukOld: m(A.uk.previousFee), ukSince: h.date(A.uk.fee.since), ukVisa: m(A.uk.visitVisa6m), ukVisaEur: e(A.uk.visitVisa6m),
     ukWaveEU: h.date(ukWaveEU), ukWaveUS: h.date(ukWaveUS), ukEtaCount, ukVisaCount: A.uk.visaNationals.length,
     ca: m(A.ca.fee), caEur: e(A.ca.fee), caVisa: m(A.ca.visitorVisa), caYears: A.ca.validityYears, caCount: A.ca.etaNationals.length, caCondCount: A.ca.conditional.length,

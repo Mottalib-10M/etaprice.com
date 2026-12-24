@@ -6,9 +6,16 @@ import { describe, it, expect } from 'vitest';
 import { PAGES } from '../src/lib/guides';
 import { HOME } from '../src/content/home';
 import { helpers } from '../src/lib/helpers';
+import { F } from '../src/content/facts';
 import type { Lang, PageText } from '../src/lib/guide-types';
 
 const LANGS: Lang[] = ['en', 'fr', 'de', 'nl'];
+
+it('date de lecture : un pays gardé du passage précédent est nommé avec sa date', () => {
+  const h = helpers('en'), A = h.M.AUTH, f = F(h);
+  expect(f.caDay).toBe(h.date(A.ca.readOn ?? A.generated));
+  if (A.ca.readOn && A.ca.readOn !== A.generated) expect(f.dataDay).toContain(`Canada: ${f.caDay}`); else expect(f.dataDay).not.toContain('Canada');
+});
 const txt = (html: string) => html.replace(/<\/?(a|strong|em|b|i|span|code)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const words = (s: string) => txt(s).split(' ').filter((w) => /[\p{L}\d]/u.test(w)).length;
 const questions = new Map<string, string>();

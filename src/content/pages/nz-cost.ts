@@ -37,7 +37,7 @@ export default definePage({
       const rows = [1, 2, 3, 4, 5, 6].map((n) => [String(n), f.times(app, n).m, f.times(app, n).e, f.times(web, n).m, f.times(web, n).e]);
       return `<h2>Totals by group size</h2>
 <p>NZeTA plus levy per person, converted at the ECB reference rate of ${f.fxDate}. The ${h.src('nzFees', 'Immigration New Zealand fee table')} is the source for both charges.</p>
-${h.table(['Travellers', 'App', 'In euros', 'Website', 'In euros'], rows, `Immigration New Zealand prices read on ${f.dataDay}`, ['l', 'r', 'r', 'r', 'r'])}
+${h.table(['Travellers', 'App', 'In euros', 'Website', 'In euros'], rows, `Immigration New Zealand prices read on ${f.nzFeeDay}`, ['l', 'r', 'r', 'r', 'r'])}
 <h2>App or website</h2>
 <p>The app saves ${h.money({ amount: A.nz.nzeta.web.amount - A.nz.nzeta.app.amount, currency: 'NZD' })} per person because it reads the passport chip and takes the photo itself. The website suits travellers without a compatible phone. The levy is the same either way, and the ${h.src('nzNzeta', 'NZeTA page')} asks everyone to allow ${h.P.nzFacts.allowHours} hours.</p>
 <h2>Cost per year</h2>

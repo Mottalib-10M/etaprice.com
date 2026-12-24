@@ -1,3 +1,5 @@
 [
-  {"page": "/en/etias/", "chiffre": "Date de mise en service d'ETIAS (et pages /fr/, /de/etias/, /nl/etias/, section 2027 de l'accueil)", "source": "Commission européenne, page ETIAS (home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en)", "relireLe": "2027-01-15"}
+  {"page": "/en/etias/", "chiffre": "Date de mise en service d'ETIAS (et pages /fr/, /de/etias/, /nl/etias/, section 2027 de l'accueil)", "source": "Commission européenne, page ETIAS (home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en)", "relireLe": "2027-01-15"},
+  {"page": "/en/canada-eta-cost/ et pages Canada", "chiffre": "Règlement canadien DORS/2002-227 (eTA 7 CAD, art. 294.1) : le site Justice Laws refuse le robot (HTTP 403) depuis le 2026-12-11 ; valeurs du 2026-12-11 conservées et datées ; relire à la main dans un navigateur", "source": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/FullText.html", "relireLe": "2027-01-11"},
+  {"page": "/en/", "chiffre": "Table des frais Home Office 2027 (ETA £20)", "source": "https://www.gov.uk/government/publications/visa-regulations-revised-table", "relireLe": "2027-04-01"}
 ]

@@ -18,10 +18,10 @@ export type Kind =
 
 export interface AuthData {
   generated: string;
-  uk: { fee: Money & { since: string }; previousFee: Money; visitVisa6m: Money; etaNationals: { from: string; countries: string[] }[]; visaNationals: string[] };
-  ca: { fee: Money; visitorVisa: Money; validityYears: number; etaNationals: string[]; conditional: string[]; currentTo: string };
-  us: { fee: Money; feeIfDenied: Money; feeSince: string; previousFee: Money; vwp: string[]; notice?: { title: string; date: string; url: string; number: string } };
-  au: { eta: { fee: Money; nationals: string[] }; evisitor: { fee: Money; nationals: string[] } };
+  uk: { readOn?: string; fee: Money & { since: string }; previousFee: Money; visitVisa6m: Money; etaNationals: { from: string; countries: string[] }[]; visaNationals: string[] };
+  ca: { readOn?: string; fee: Money; visitorVisa: Money; validityYears: number; etaNationals: string[]; conditional: string[]; currentTo: string };
+  us: { readOn?: string; fee: Money; feeIfDenied: Money; feeSince: string; previousFee: Money; vwp: string[]; notice?: { title: string; date: string; url: string; number: string } };
+  au: { readOn?: string; eta: { fee: Money; nationals: string[] }; evisitor: { fee: Money; nationals: string[] } };
   nz: { waiver: string[]; readOn: string; nzeta: { app: Money; web: Money; readOn: string }; ivl: Money; validityYears: number; stayMonths: number; ukStayMonths: number };
 }
 export interface FxData { base: 'EUR'; date: string; rates: Record<Exclude<Currency, 'EUR'>, number> }
