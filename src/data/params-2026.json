@@ -11,8 +11,8 @@
     "validityYears": 3,
     "operational": false,
     "startDate": null,
-    "statusReadOn": "2026-11-22",
-    "statusNote": "Aucune date de mise en service publiée par la Commission ou eu-LISA au 2026-11-22 ; l'annonce du 17/07/2025 visait « le dernier trimestre de 2026 », la page ETIAS de la Commission (relue le 2026-11-22) dit que la date sera annoncée « several months prior to its launch » : pas de démarrage en 2026."
+    "statusReadOn": "2026-12-30",
+    "statusNote": "Aucune date de mise en service publiée par la Commission au 2026-12-30 ; COM(2026) 682 du 1er décembre 2026, note 25 : « currently planned for the second quarter of 2027 » ; l'annonce du 17/07/2025 visait « le dernier trimestre de 2026 », la page ETIAS de la Commission (relue le 2026-12-30) dit que la date sera annoncée « several months prior to its launch » : pas de démarrage en 2026."
   },
   "usIneligibleSince": "2011-03-01",
   "usVwpStay": 90,
@@ -207,6 +207,15 @@
         "fr": "Règlement (UE) 2018/1240 portant création de l’ETIAS",
         "de": "Verordnung (EU) 2018/1240 über ETIAS",
         "nl": "Verordening (EU) 2018/1240 tot oprichting van ETIAS"
+      }
+    },
+    "etiasPlan": {
+      "url": "https://home-affairs.ec.europa.eu/document/download/d918b3e6-038f-4746-994a-c01d8a9ee818_en",
+      "label": {
+        "en": "European Commission, COM(2026) 682 of 1 December 2026, note 25: ETIAS planned for the second quarter of 2027",
+        "fr": "Commission européenne, COM(2026) 682 du 1er décembre 2026, note 25 : ETIAS prévu au deuxième trimestre 2027",
+        "de": "Europäische Kommission, COM(2026) 682 vom 1. Dezember 2026, Fußnote 25: ETIAS für das zweite Quartal 2027 geplant",
+        "nl": "Europese Commissie, COM(2026) 682 van 1 december 2026, voetnoot 25: ETIAS gepland voor het tweede kwartaal van 2027"
       }
     },
     "etiasCom": {
