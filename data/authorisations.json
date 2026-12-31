@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-31",
   "uk": {
     "fee": {
       "amount": 20,
@@ -243,7 +243,7 @@
       "ZM",
       "ZW"
     ],
-    "pageUpdated": "2026-12-21",
+    "pageUpdated": "2026-12-30",
     "listUpdated": "2026-03-05"
   },
   "ca": {
@@ -561,7 +561,7 @@
       "VA"
     ],
     "readFrom": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/",
-    "readOn": "2026-12-29",
+    "readOn": "2026-12-31",
     "ukStayMonths": 6,
     "stayMonths": 3,
     "australiansExempt": true,
