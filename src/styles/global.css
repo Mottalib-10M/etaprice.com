@@ -102,6 +102,9 @@ main [data-bandeau] [data-outil] > :is(p,span,small,a,h2,h3,label) { color:#fff 
 main [data-outil] astro-island > div:first-child, main [data-outil] > div:not(astro-island):first-child, main astro-island > .rechner { border-top:6px solid #C8102E !important; border-radius:14px; background:#fff; color:#0F172A; }
 /* Indice des tableaux qui débordent sur mobile (attribut posé par le script de fin de BaseLayout) */
 [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+  /* l'indice s'ajoute à la marge du haut */
+  .prose [data-indice-defilement] { margin-top: 1.25em; }
+  .prose .overflow-x-auto:has(+ [data-indice-defilement]) { margin-bottom: 1.25em; }
 /* boutons pleins de la 2e couleur */
 nav[data-profils] p { color:#fff !important; }
 nav[data-profils] a, main a[class*="bg-accent-50"]:not([data-outil] *), main a[class*="border-accent"]:not(:has(> span.block, > h3, > p, > div, > span + span)) { background:#C8102E !important; color:#FFFFFF !important; border-color:#C8102E !important; border-radius:10px; font-weight:600; }
